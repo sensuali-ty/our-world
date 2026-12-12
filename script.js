@@ -5,7 +5,7 @@ const counter = document.getElementById('counter');
 let currentIndex = 0;
 let touchStartX = 0;
 
-const videoExtensions = /\\.(mp4|webm)$/i;
+const videoExtensions = /\.(mp4|webm)$/i;
 const validItems = galleryItems.filter(Boolean);
 
 function createMedia(src, inViewer = false) {
