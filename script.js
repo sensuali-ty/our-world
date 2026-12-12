@@ -35,7 +35,9 @@ function stopViewerVideo() {
   stage.querySelectorAll('video').forEach(video => {
     video.pause();
     video.muted = true;
+    video.currentTime = 0;
     video.removeAttribute('src');
+    video.querySelectorAll('source').forEach(source => source.remove());
     video.load();
   });
 }
@@ -82,9 +84,13 @@ function move(step) {
   currentIndex = (currentIndex + step + validItems.length) % validItems.length;
   renderViewer();
 }
-document.getElementById('close').addEventListener('click', () => viewer.close());
+document.getElementById('close').addEventListener('click', () => {
+  stopViewerVideo();
+  viewer.close();
+});
 document.getElementById('prev').addEventListener('click', () => move(-1));
 document.getElementById('next').addEventListener('click', () => move(1));
+viewer.addEventListener('cancel', stopViewerVideo);
 viewer.addEventListener('close', stopViewerVideo);
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
