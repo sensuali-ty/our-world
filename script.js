@@ -31,6 +31,15 @@ function createMedia(src, inViewer = false) {
   return media;
 }
 
+function stopViewerVideo() {
+  stage.querySelectorAll('video').forEach(video => {
+    video.pause();
+    video.muted = true;
+    video.removeAttribute('src');
+    video.load();
+  });
+}
+
 validItems.forEach((src, index) => {
   const tile = document.createElement('button');
   tile.className = 'tile';
@@ -62,6 +71,7 @@ function openViewer(index) {
   if (!viewer.open) viewer.showModal();
 }
 function renderViewer() {
+  stopViewerVideo();
   stage.replaceChildren();
   const src = validItems[currentIndex];
   const media = createMedia(src, true);
@@ -75,6 +85,7 @@ function move(step) {
 document.getElementById('close').addEventListener('click', () => viewer.close());
 document.getElementById('prev').addEventListener('click', () => move(-1));
 document.getElementById('next').addEventListener('click', () => move(1));
+viewer.addEventListener('close', stopViewerVideo);
 viewer.addEventListener('click', event => {
   if (event.target === viewer) viewer.close();
 });
