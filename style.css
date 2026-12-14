@@ -58,7 +58,7 @@ h1 { margin: 0; font: 500 clamp(38px, 6vw, 58px)/1.05 'Playfair Display', serif;
 .prev { left: 14px; } .next { right: 14px; }
 .counter { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; color: #ffffffa8; font-size: 12px; }
 @media (max-width: 700px) {
-  .page { padding: 38px 10px 20px; }
+  .page { padding: 38px 0 20px; }
   .profile { margin-bottom: 25px; padding: 0 12px; }
   .intro { font-size: 12px; line-height: 1.7; }
   :root { --gap: 6px; }
