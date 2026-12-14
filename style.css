@@ -61,7 +61,7 @@ h1 { margin: 0; font: 500 clamp(38px, 6vw, 58px)/1.05 'Playfair Display', serif;
   .page { padding: 38px 0 20px; }
   .profile { margin-bottom: 25px; padding: 0 12px; }
   .intro { font-size: 12px; line-height: 1.7; }
-  :root { --gap: 6px; }
+  :root { --gap: 4px; }
   .gallery { columns: 3; }
   .viewer { padding: 56px 8px 42px; }
   .nav { width: 32px; height: 48px; background: #ffffff18; }
