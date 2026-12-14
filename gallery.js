@@ -41,6 +41,7 @@ const galleryItems = [
   "021-photo.jpg",
   "021-video.mp4",
   "022-photo.jpg",
+  "022-video.mp4",
   "023-photo.jpg",
   "024-photo.jpg",
   "024-video.mp4",
@@ -55,5 +56,6 @@ const galleryItems = [
   "033-photo.jpg",
   "001-photo.jpg",
   "002-photo.jpg",
-  "003-photo.jpg"
+  "003-photo.jpg",
+  "038-photo.jpg"
 ];
