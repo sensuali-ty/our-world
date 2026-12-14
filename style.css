@@ -39,14 +39,21 @@ h1 { margin: 0; font: 500 clamp(38px, 6vw, 58px)/1.05 'Playfair Display', serif;
 .footer { padding: 24px 0 8px; text-align: center; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 
 .viewer {
-  width: 100%; height: 100%; max-width: none; max-height: none;
-  padding: 56px 64px 42px; border: 0; background: #171714f5; color: white;
+  position: fixed; inset: 0; margin: 0;
+  width: 100vw; height: 100vh; height: 100dvh;
+  max-width: none; max-height: none; padding: 0;
+  border: 0; background: #171714f5; color: white;
   overflow: hidden;
 }
 .viewer::backdrop { background: #171714f5; }
-.viewer-stage { width: 100%; height: 100%; display: grid; place-items: center; }
+.viewer-stage {
+  position: absolute; inset: 56px 64px 42px;
+  display: grid; place-items: center;
+  min-width: 0; min-height: 0;
+}
 .viewer-stage img, .viewer-stage video {
-  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain;
+  display: block; max-width: 100%; max-height: 100%;
+  width: auto; height: auto; object-fit: contain;
 }
 .viewer-stage video { background: #090909; }
 .close, .nav {
@@ -63,7 +70,7 @@ h1 { margin: 0; font: 500 clamp(38px, 6vw, 58px)/1.05 'Playfair Display', serif;
   .intro { font-size: 12px; line-height: 1.7; }
   :root { --gap: 4px; }
   .gallery { columns: 3; }
-  .viewer { padding: 56px 8px 42px; }
+  .viewer-stage { inset: 56px 8px 42px; }
   .nav { width: 32px; height: 48px; background: #ffffff18; }
   .prev { left: 2px; } .next { right: 2px; }
 }
