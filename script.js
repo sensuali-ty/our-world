@@ -16,7 +16,9 @@ function createMedia(src, inViewer = false) {
     media.playsInline = true;
     media.loop = true;
     media.preload = inViewer ? 'metadata' : 'none';
-    media.muted = !inViewer;
+    const isSilentClip = src === '024-video.mp4';
+    media.muted = !inViewer || isSilentClip;
+    if (isSilentClip) media.volume = 0;
     if (inViewer) {
       media.controls = true;
       media.autoplay = true;
